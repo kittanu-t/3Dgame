@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://dl2ed4gkybggf"]
+[gd_scene load_steps=12 format=3 uid="uid://dl2ed4gkybggf"]
 
 [ext_resource type="Script" uid="uid://br1k30d32naot" path="res://scripts/player.gd" id="1_ffboj"]
+[ext_resource type="PackedScene" uid="uid://0jq31qjdkdtd" path="res://scenes/Astronaut_FinnTheFrog.tscn" id="2_3rerk"]
 [ext_resource type="PackedScene" uid="uid://c0e27836xgmhi" path="res://objects/character.tscn" id="2_nero3"]
 [ext_resource type="Texture2D" uid="uid://8ggihh27mlrr" path="res://sprites/blob_shadow.png" id="3_0c7wt"]
 [ext_resource type="ArrayMesh" uid="uid://deu06eho4c74" path="res://meshes/dust.res" id="4_mvhqy"]
@@ -42,7 +43,32 @@ script = ExtResource("1_ffboj")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 shape = SubResource("CapsuleShape3D_gdq8c")
 
+[node name="Astronaut_FinnTheFrog" parent="." instance=ExtResource("2_3rerk")]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0)
+
 [node name="Character" parent="." instance=ExtResource("2_nero3")]
+visible = false
+
+[node name="root" parent="Character/character" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.111904, 9.02389e-17)
+
+[node name="leg-left" parent="Character/character/root" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.95421, -0.299136, 0, 0.299136, 0.954211, 0.125, 0.217827, -0.139336)
+
+[node name="leg-right" parent="Character/character/root" index="1"]
+transform = Transform3D(1, 0, 0, 0, 0.95421, 0.299136, 0, -0.299136, 0.954211, -0.125, 0.189823, 0.0784062)
+
+[node name="torso" parent="Character/character/root" index="2"]
+transform = Transform3D(0.996365, 0.00544942, 0.0850179, -0.00120806, 0.998755, -0.0498597, -0.0851838, 0.0495757, 0.99513, -1.80478e-15, 0.17625, -0.02375)
+
+[node name="arm-left" parent="Character/character/root/torso" index="0"]
+transform = Transform3D(0.835168, 0.549744, -0.0166167, -0.549736, 0.835321, 0.00547538, 0.0168903, 0.00456192, 0.999847, 0.3, 0.175, 0)
+
+[node name="arm-right" parent="Character/character/root/torso" index="1"]
+transform = Transform3D(0.835168, -0.549744, 0.0166167, 0.549736, 0.835321, 0.00547538, -0.0168903, 0.00456192, 0.999847, -0.3, 0.1195, 0)
+
+[node name="antenna" parent="Character/character/root/torso" index="2"]
+transform = Transform3D(1, 0, 0, 0, 0.987584, 0.157082, 0, -0.157082, 0.987584, 0, 0.6, 0)
 
 [node name="Shadow" type="Decal" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)

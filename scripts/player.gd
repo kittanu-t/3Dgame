@@ -22,8 +22,8 @@ var coins = 0
 
 @onready var particles_trail = $ParticlesTrail
 @onready var sound_footsteps = $SoundFootsteps
-@onready var model = $Character
-@onready var animation = $Character/AnimationPlayer
+@onready var model = $Astronaut_FinnTheFrog
+@onready var animation = $Astronaut_FinnTheFrog/AnimationPlayer
 
 # Functions
 
@@ -60,12 +60,12 @@ func _physics_process(delta):
 
 	# Animation for scale (jumping and landing)
 
-	model.scale = model.scale.lerp(Vector3(1, 1, 1), delta * 10)
+	model.scale = model.scale.lerp(Vector3(0.4, 0.4, 0.4), delta * 10)
 
 	# Animation when landing
 
 	if is_on_floor() and gravity > 2 and !previously_floored:
-		model.scale = Vector3(1.25, 0.75, 1.25)
+		model.scale = Vector3(0.4, 0.4, 0.4)
 		Audio.play("res://sounds/land.ogg")
 
 	previously_floored = is_on_floor()
@@ -146,7 +146,7 @@ func jump():
 
 	gravity = -jump_strength
 
-	model.scale = Vector3(0.5, 1.5, 0.5)
+	model.scale = Vector3(0.4, 0.4, 0.4)
 
 	if jump_single:
 		jump_single = false;
